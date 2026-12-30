@@ -167,4 +167,21 @@ The totals equal the control totals. Warangal Hanamkonda has no orders.
 1,587 clean + 13 quarantined + 21 duplicates removed = 1,621 raw rows. Difference: 0.
 
 ## Check against ops.db
-Applying every rule above to `orders_raw.csv` gives 1,587 rows that equal the `orders` table in `ops.db`: same order_id, customer_id, store_code, city, dates, order_value, status and rating, with 0 differences. The raw file has 34 more rows than the database: 21 repeats and 13 quarantined rows.
+
+After removing 21 duplicate rows and quarantining 13 invalid rows,
+the cleaned dataset contains 1,587 orders.
+
+The row count reconciliation is:
+
+- Raw orders: 1,621
+- Duplicates removed: 21
+- Quarantined rows: 13
+- Clean orders: 1,587
+- Reconciliation difference: 0
+
+The cleaned dataset should be compared with the `orders` table
+in `ops.db` using order_id, customer_id, store_code, city,
+order_date, delivery_date, order_value, status and rating.
+
+Row count reconciliation is complete. Full row-by-row database
+verification is pending confirmation.
