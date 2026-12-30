@@ -61,7 +61,10 @@ FROM orders o
 JOIN stores s ON o.store_code = s.store_code
 LEFT JOIN customers c ON o.customer_id = c.customer_id
 WHERE o.order_date BETWEEN '2026-10-01' AND '2026-11-30'
-  AND NOT (s.store_type = 'Dark Store' AND c.sign_up_channel = 'website');
+  AND NOT (
+      s.store_type = 'Dark Store'
+      AND COALESCE(c.sign_up_channel, '') = 'website'
+  );
 
 -- D. Period 2 cancelled value in Dark Store website orders
 SELECT
@@ -115,7 +118,9 @@ SELECT
     'Synthetic dataset' AS data_source,
     '2026-08-01 to 2026-11-30' AS analysis_period,
     COUNT(*) AS total_orders,
-    COUNT(DISTINCT store_code) AS stores_covered,
-    COUNT(DISTINCT city) AS cities_covered
+    (SELECT COUNT(DISTINCT store_code) FROM stores) AS listed_stores,
+    (SELECT COUNT(DISTINCT city) FROM stores) AS listed_cities,
+    COUNT(DISTINCT store_code) AS stores_with_orders,
+    COUNT(DISTINCT city) AS cities_with_orders
 FROM orders
 WHERE order_date BETWEEN '2026-08-01' AND '2026-11-30';
