@@ -13,7 +13,11 @@ WHERE customer_id NOT IN (
 -- B. Check NULL customer IDs in orders
 SELECT COUNT(*) AS unregistered_orders
 FROM orders
-WHERE customer_id IS NULL;
+WHERE customer_id IS NULL; 
+
+-- NOT IN returns 0 because the subquery contains NULL customer IDs.
+-- For unmatched customers, NOT IN evaluates to UNKNOWN.
+-- NOT EXISTS avoids this NULL issue and returns the correct count of 47.
 
 -- C. Correct method: NOT EXISTS
 SELECT COUNT(*) AS corrected_count
