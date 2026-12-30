@@ -1,7 +1,7 @@
  # transcripts_v1.md
 
 Date: 2026-12-30
-Tool; Chatgpt
+Tool; ChatGPT
 
 ### Q1: What was the cancellation rate in Aug-Sep and in Oct-Nov, and how much did it change?
 (MANUAL)
