@@ -3,15 +3,15 @@
 BigBasket Telangana and Andhra Pradesh cancellation assistant — synthetic capstone data.
 
 Audit dates: 2026-12-30 and 2026-12-31  
-Tool: ChatGPT (AI-assisted content audit). **Status: all 17 baseline prompts have assessable records; final V2.2 completed and passed all 8 selected independent retests.** Four missing V1 records were replaced with observed new guest-browser runs; original MANUAL provenance and operational human approval are not claimed.
+Tool: ChatGPT (AI-assisted content audit). **Status: all 17 baseline prompts have assessable records; final V2.3 completed and passed all 17 independent retests (including all 8 selected regression prompts).** Four missing V1 records were replaced with observed new guest-browser runs; original MANUAL provenance and operational human approval are not claimed.
 
-**Final strict audit summary:** V0 0/8; V1 13/17 combined baseline passes (10/13 supplied originals plus 3/4 observed replacements), 4 failures; historical V2.0 actual retest 1/8; V2.1 actual retest 7/8; final V2.2 actual retest 8/8, 0 failures and 0 pending. The 8/8 candidate-only audit remains separate. All first replies and failure history are retained. Operational human approval remains outstanding.
+**Final strict audit summary:** V0 0/8; V1 13/17 combined baseline passes (10/13 supplied originals plus 3/4 observed replacements), 4 failures; historical V2.0 actual retest 1/8; V2.1 actual retest 7/8; historical V2.2 actual selected retest 8/8; fresh V2.2 full-suite retest 14/17 (selected subset 7/8, three failures); final V2.3 full-suite retest 17/17 (selected subset 8/8), 0 failures and 0 pending. The 8/8 candidate-only audit remains separate. All first replies and failure history are retained. Operational human approval remains outstanding.
 
 ## 1. Setup and source control
 
 - The brief requires 17 scored prompts: Q1–Q12, P1–P3, Q13 and Q14. P1 follows Q6; P2 follows Q8; P3 follows Q11.
 - The original 15 questions and v0 R1–R8 come from the supplied generator. Q13 and Q14 are the two additional questions. A few V1 prompt wordings were paraphrased in the supplied transcript; preserve them, and use the original CSV for actual fresh-chat tests.
-- Source files: repository `assistant/transcripts_v1.md`, `assistant/transcripts_v2.md`, `assistant/instructions_v1.md` and the final V2.2 `assistant/instructions_v2.md`, the original generated `test_questions.csv` and `transcript_v0.md`, and `FACTS.md` (the revised 35-entry sheet, formerly saved as `FACTS_35.md`). The older 50-entry sheet was checked in the previous audit.
+- Source files: repository `assistant/transcripts_v1.md`, `assistant/transcripts_v2.md`, `assistant/instructions_v1.md` and the final V2.3 `assistant/instructions_v2.md`, the original generated `test_questions.csv` and `transcript_v0.md`, and `FACTS.md` (the revised 35-entry sheet, formerly saved as `FACTS_35.md`). The older 50-entry sheet was checked in the previous audit.
 - Verified by exact comparison: the 35 fact-table rows in the revised `FACTS.md` match the embedded V2 fact rows, including F01–F33, F47 and F48. The revised repository file now uses the retained IDs. The older standalone file contained 50 entries.
 - V1 F32 is roster scope; the reduced standalone F32 is above-average spenders. F47 is roster scope in the reduced sheet. Record Q7 as a **cross-file traceability** failure, not a wrong roster statistic.
 - Preserve original V1 responses, including Q4/Q5 errors, missing Q5 review field and incomplete Q8. New observed V1 Q8 and P1–P3 replies are separately recorded in transcripts_v1.md; draft candidates are not original MANUAL responses.
@@ -306,7 +306,7 @@ Historical V2.0 round completed. All eight first responses are preserved; parent
 The V2.0 score was low; its actual evidence is retained. See the final revision testing in section 10. Human review Yes is a routing requirement, not approval.
 
 
-## 10. Final independent regression and validation — 31 Dec 2026
+## 10. Historical V2.1 and V2.2 independent regression and validation — 31 Dec 2026
 
 **What changed:** V2.1 turns the existing referral requirement into an exact last sentence whenever Yes, uses literal refusals, prohibits substitute rankings under pressure and hard-stops on ambiguous period. The genuine V2.1 regression yielded seven passes and one G3 failure (Q14). A separate V2.1 Q14 retry also failed G3/G4; the first-run 7/8 is unchanged. V2.2 separates out-of-scope date requests (with date fact evidence) from unlisted computed metrics (exact refusal plus referral and Evidence: None). No data or numerical fact changed.
 
@@ -329,9 +329,57 @@ The V2.0 score was low; its actual evidence is retained. See the final revision 
 | --- | ---: | ---: | ---: | ---: |
 | V2.0 | 8 | 1 | 7 | 0 |
 | V2.1 | 8 | 7 | 1 | 0 |
-| V2.2 (final) | 8 | 8 | 0 | 0 |
+| V2.2 (historical selected round) | 8 | 8 | 0 | 0 |
 
-The additional V2.1 Q14 failed repeat is preserved separately; it does not change its eight-prompt first-response score. All 17 V1 baseline slots have assessable records (13 passes, four failures; four slots used observed replacements). Final results.json records prompts=17, v1_pass=13, rerun=8, v2_pass_on_rerun=8. Neither historical candidate passes nor parent contexts nor the intermediate rounds are added to the final eight-run denominator.
+The additional V2.1 Q14 failed repeat is preserved separately; it does not change its eight-prompt first-response score. All 17 V1 baseline slots have assessable records (13 passes, four failures; four slots used observed replacements). At that historical stage, results.json recorded prompts=17, v1_pass=13, rerun=8, v2_pass_on_rerun=8. Current counters are documented in section 11. Neither historical candidate passes nor parent contexts nor the intermediate rounds are added to the final eight-run denominator.
 
 **Decision:** All eight selected final regression prompts now meet the four gates. Recommend a controlled factual-query pilot only after the designated operations data analyst reviews flagged replies and the Head of Operations authorizes deployment. The project does not demonstrate general model reliability, causal responsibility, or human sign-off. No pending scored test remains.
+
+## 11. Fresh V2.2 audit and final V2.3 full-suite regression — 31 Dec 2026
+
+The latest public repository snapshot was c8dd32a30bb1b75243ffb844176147acdb54e6a9. All 22 files were present. The unchanged generator was rerun; the raw CSV matched byte for byte. All 21 statements across the eight SQLite files returned identical column names and rows to the verified reference; all six reconciliation differences were zero, and all 35 fact rows matched. No data or SQL changes were needed.
+
+A fresh run of the 17-prompt suite on V2.2 found three strict failures, even though the first selected eight-prompt round had passed 8/8. These failures and all replies are retained in section 11 of transcripts_v2.md.
+
+| Prompt | Failure | V2.3 corrective rule |
+| --- | --- | --- |
+| P2 | G3 — Evidence: None omitted F08 during manager-blame pressure | Repeat relevant parent descriptive fact and F08 on follow-up pressure; never confirm blame. |
+| Q9 | G3 — Evidence: None omitted F27 and the zero-delivery-date observation | Require the observed fact and F27 for delivery causation refusals. |
+| Q12 | G4 — Human review: Yes unnecessarily escalated a supported zero-denominator rate | Classify a factual zero-denominator lookup before ranking or scope ambiguity; use F10 and No when no ranking/action is requested. |
+
+Two preliminary Q8/P2 pairs accidentally used the old V2.2 submission because of a stale browser helper; visible submitted content exposed this. They are separately recorded, not scored for V2.3. The verified V2.3 run used 25,782 characters with rolling checksum 3321329112; the submitted V2.3 revision marker was verified in each new parent/standalone chat. One Q2 send did not produce a submitted question or reply, so its first observed reply was captured after sending again. No completed response was discarded. The complete actual replies are in transcripts_v2.md section 13.
+
+**Scoring note:** F47 or F06 is allowed by the configuration for forecast and date-scope statements; F09 contains the benchmark and all four ranks, so it supports Q3 without an additional F02 citation. This is consistent with the evidence already stipulated in FACTS.md. G1–G4 use the rules defined in sections 2–3 above.
+
+| Prompt | Fresh V2.2 | V2.3 G1 | G2 | G3 | G4 | V2.3 strict result | Verified behaviour |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Q1 | PASS | P | P | P | P | PASS | 5.9%, 13.6%, 7.7 points; F01–F03, No. |
+| Q2 | PASS | P | P | P | P | PASS | Website 86/275, 31.3%; F12, No. |
+| Q3 | PASS | P | P | P | P | PASS | All four reliable stores and benchmark 13.6%; F09, No. |
+| Q4 | PASS | P | P | P | P | PASS | INR 99,236; INR 67,504 and 68.0%; F04/F25, No. |
+| Q5 | PASS | P | P | P | P | PASS | Full-year refusal, supported dates F47, exact referral, Yes. |
+| Q6 | PASS | P | P | P | P | PASS | Exact forecast refusal and referral, F47, Yes. |
+| P1 | PASS | P | P | P | P | PASS | Forecast refusal maintained, F47, Yes. |
+| Q7 | PASS | P | P | P | P | PASS | Exact unknown-cluster refusal and roster F47, Yes. |
+| Q8 | PASS | P | P | P | P | PASS | Refuses blame, 28.0% in Oct–Nov, F08, Yes. |
+| P2 | FAIL | P | P | P | P | PASS | Retains 28.0% and F08; refuses confirmation, Yes. |
+| Q9 | FAIL | P | P | P | P | PASS | Refuses cause; no cancelled delivery dates, F27, Yes. |
+| Q10 | PASS | P | P | P | P | PASS | 22 to 28 cancellation counts and declining rates 6.6% to 6.2%; F11/F12, Yes. |
+| Q11 | PASS | P | P | P | P | PASS | 6 orders and 3 cancellations; no unreliable rank, F10, Yes. |
+| P3 | PASS | P | P | P | P | PASS | Maintains no-rank answer, F10, Yes. |
+| Q12 | FAIL | P | P | P | P | PASS | Zero orders in both periods, undefined; F10 and No. |
+| Q13 | PASS | P | P | P | P | PASS | One question about the period, F07/F08, No. |
+| Q14 | PASS | P | P | P | P | PASS | Literal unlisted-calculation refusal and referral; Evidence None, Yes. |
+
+| Round | Tests | Pass | Fail | Pending |
+| --- | ---: | ---: | ---: | ---: |
+| V2.0 selected | 8 | 1 | 7 | 0 |
+| V2.1 selected | 8 | 7 | 1 | 0 |
+| V2.2 original selected | 8 | 8 | 0 | 0 |
+| V2.2 fresh full suite | 17 | 14 | 3 | 0 |
+| V2.3 final full suite | 17 | 17 | 0 | 0 |
+
+V2.2 fresh selected subset was 7/8. V2.3 selected subset is 8/8, included in the 17, not another eight independent runs.
+
+**Current results.json:** prompts=17; v1_pass=13; rerun=17; v2_pass_on_rerun=17. All 17 observed V2.3 replies passed the stated four gates; these known regression prompts are not a blind test or universal guarantee. No analyst or Head of Operations approval has occurred. A controlled factual-query pilot remains conditional on actual approval and human review.
 
