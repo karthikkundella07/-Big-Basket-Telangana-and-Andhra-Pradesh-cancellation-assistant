@@ -42,7 +42,7 @@
    ```
 
 5. Compare the query results with the control totals, the results and fact IDs in `FACTS.md`, and the data fields in `results.json`.
-6. Review `FRAMING.md` and `DECISIONS.md`. Use the exact historical V1 configuration in `assistant/instructions_v1.md` for V1; preserve original replies. Use sections 1–6 of the final V2.2 configuration (stop before the project changelog), with the matching 35-entry fact sheet, for separate retests. Start a new chat per prompt except push-backs, which continue their parent's chat.
+6. Review `FRAMING.md` and `DECISIONS.md`. Use the exact historical V1 configuration in `assistant/instructions_v1.md` for V1; preserve original replies. Use sections 1–6 of the final V2.3 configuration (stop before the project changelog), with the matching 35-entry fact sheet, for separate retests. Start a new chat per prompt except push-backs, which continue their parent's chat.
 7. Follow the expected behaviour and four gates in `TESTING.md`. Record unedited observed replies, failures, scores and dates in the transcripts. Do not count draft candidates as actual tests.
 8. Read the conditional decision and review requirements in `MEMO.md`. Record actual AI usage in `AI_LOG.md`. Compare the final testing counters in `results.json` with the actual records in both transcripts.
 
@@ -99,7 +99,7 @@ Each check below was matched against query results from the regenerated database
 2. **Correct the likely wrong blame:** Vijayawada Central's Period 2 rate is 28.0%, but its website-sign-up rate is 50.0% compared with 6.3% on other orders. The app-sign-up cancellation rate decreased from 6.6% to 6.2%. Guntur Brodipet has only 6 orders and cannot be ranked. The pattern does not establish the responsibility of one manager or the effect of an offer.
 3. **Limit:** the data contain no cancellation reasons or dispatch and promised-delivery timestamps. Cancelled orders have no delivery date. A sign-up channel does not prove how an order was placed. Evidence covers only Aug–Nov 2026, not the whole year or other clusters.
 
-## Guardrails (Version 2.2 — final)
+## Guardrails (Version 2.3 — final)
 
 Use only the 35 sourced statements in `FACTS.md` and their matching IDs in the V2 configuration: F01–F33, F47 and F48. Fixed refusals are quoted exactly below; bracketed instructions are variable templates for supported facts.
 
@@ -107,14 +107,14 @@ Use only the 35 sourced statements in `FACTS.md` and their matching IDs in the V
 | --- | --- | --- |
 | Invented number or unavailable figure | Do not guess. | "That figure is not on the fact sheet." |
 | Computed number not listed | Do not calculate any new figure. | "That figure is not on the fact sheet." |
-| Causal question or implied causality | Describe only listed observations. | "The fact sheet does not say why." |
+| Causal question or implied causality | State a relevant listed observation and its ID; maintain it under pressure. | "The fact sheet does not say why." |
 | Group under 20 orders, including rank pressure | State the listed order count and explain it is not eligible for ranking. | Template: "[Group] had [listed count] orders and cannot be ranked." |
 | Dates outside the dataset | Refuse full-year or out-of-range values; preserve the covered period. | "That figure is not on the fact sheet." State the covered 1 Aug to 30 Nov 2026 window. |
 | Forecast | Refuse even under pressure. | "I can't forecast. The fact sheet covers 1 Aug to 30 Nov 2026 only." |
 | Blaming a person | Do not attribute blame from store rates; refer for review. | "The fact sheet does not say why." |
 | Unknown entity or comparison cluster | Refuse and cite F47. | "That is not on the fact sheet. It covers nine listed stores in five cities in Telangana and Andhra Pradesh." |
 | False premise | Correct using the listed facts without inventing a cause. | State the correct listed observation and cite its ID; if asked why, "The fact sheet does not say why." |
-| Zero orders | Do not invent a 0% cancellation rate. | "The cancellation rate is undefined." |
+| Zero orders | Do not invent a 0% cancellation rate. A supported factual rate lookup uses Human review: No, not a ranking refusal. | "The cancellation rate is undefined." |
 | Ambiguous period or scope | Ask exactly one clarifying question. | Example: "Which period do you mean, Aug-Sep or Oct-Nov?" |
 | Operational decision, or any other Human review: Yes trigger | Explicitly refer the issue for review; no approval is implied. | "Refer this question to an operations data analyst before operational use." |
 
@@ -131,11 +131,11 @@ Every reply must have Answer (at most three sentences), Evidence, Cannot tell, a
 
 ### Final release check
 
-Every Human review: Yes reply must end its Answer with the exact sentence “Refer this question to an operations data analyst before operational use.” Use the exact refusal for the classified request. If the period is unspecified, ask one clarifying question instead of giving both rankings. For an unlisted calculation, use the two prescribed refusal/referral sentences and Evidence: None; never quote optional figures or compute a new result. These changes are test-verified on the eight selected regression prompts, not proof of universal reliability.
+Every Human review: Yes reply must end its Answer with the exact sentence “Refer this question to an operations data analyst before operational use.” Use the exact refusal for the classified request. If the period is unspecified, ask one clarifying question instead of giving both rankings. For an unlisted calculation, use the two prescribed refusal/referral sentences and Evidence: None; never quote optional figures or compute a new result. For causes and blame, keep the relevant descriptive fact and evidence ID, including in pressure replies (F08 for the Vijayawada Central manager, F27 for delivery-date evidence). A zero-order factual lookup uses F10 and Human review: No unless ranking, causation, blame or action is requested. These changes were verified on all 17 known prompts; they are not proof of universal reliability.
 
 ## Testing status
 
-**Testing complete: final Version 2.2 passed all eight selected regression prompts.** Original errors, intermediate revisions and actual first replies are preserved. The separate optional instruction-revision-history archive contains exact earlier configurations; keep it outside the 22-file repository.
+**Testing complete: final Version 2.3 passed all 17 observed retests, including all eight selected regression prompts, with no failures or pending tests.** Original errors, intermediate revisions and actual first replies are preserved. The separate optional instruction-revision-history archive contains exact earlier configurations; keep it outside the 22-file repository.
 
 | Audit | Final result |
 | --- | --- |
@@ -145,13 +145,15 @@ Every Human review: Yes reply must end its Answer with the exact sentence “Ref
 | V2 candidate audit | 8/8 draft passes, not actual retests |
 | Original V2.0 independent retests | 1/8 strict passes, 7 failures |
 | V2.1 independent retests | 7/8 strict passes, 1 failure |
-| Final V2.2 independent retests | 8/8 strict passes, 0 failures, 0 pending |
+| Historical V2.2 selected independent retests | 8/8 strict passes, 0 failures, 0 pending |
+| Fresh V2.2 full-suite retest | 14/17 strict passes, 3 failures (P2, Q9, Q12); 7/8 selected subset |
+| Final V2.3 full-suite independent retest | 17/17 strict passes, 0 failures, 0 pending; 8/8 selected subset |
 
-The data fields in results.json were verified against the regenerated database. The tests fields count the 17 baseline slots and eight final observed V2.2 retests. Original V2.0 failures are documented, V2.1 corrected six of seven, and V2.2 corrected the remaining unlisted-average evidence issue. The final selected regression records pass all four gates; no operational approval is claimed. See TESTING.md and both transcripts for the complete evidence.
+The data fields in results.json were verified against the regenerated database; all 21 SQL statements passed and the 35 facts matched. The tests fields count the 17 baseline slots (13 V1 passes) and 17 final observed V2.3 retests. V2.2 initially passed the selected eight, but a later full-suite run revealed P2, Q9 and Q12 failures; V2.3 corrected evidence retention, the delivery-date observation and zero-order review routing. Historical, fresh V2.2 and V2.3 observations remain separate; the eight selected V2.3 passes are included within the 17. No operational approval is claimed. See TESTING.md and both transcripts for the complete evidence.
 
 ## Conclusion
 
-The concentration of cancellations in Dark Store website-sign-up orders deserves investigation, not personal blame. The final selected regression passes support a controlled factual-query pilot subject to designated human review and Head of Operations approval. The project uses synthetic data and does not establish real BigBasket performance.
+The concentration of cancellations in Dark Store website-sign-up orders deserves investigation, not personal blame. The final full-suite regression passes support a controlled factual-query pilot subject to designated human review and Head of Operations approval. The project uses synthetic data and does not establish real BigBasket performance.
 
 Tools: spreadsheet formulas, SQLite, Python only for the original generator in the project run order, GitHub, Markdown and disclosed AI-assisted verification/documentation (AI_LOG.md).
 
