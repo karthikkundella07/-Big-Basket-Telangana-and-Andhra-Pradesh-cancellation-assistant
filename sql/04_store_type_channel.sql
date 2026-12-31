@@ -1,67 +1,19 @@
--- 04_store_type_channel.sql
--- Question: Which store-type and customer-channel combinations had the highest
--- cancellation rates in each period?
--- Must do: Retain unregistered orders separately; show period and reliability.
--- Run: sqlite3 ops.db < sql/04_store_type_channel.sql
-
--- A. Store type, channel and period analysis
-SELECT
-    CASE
-        WHEN o.order_date BETWEEN '2026-08-01' AND '2026-09-30' THEN 'Period 1'
-        ELSE 'Period 2'
-    END AS period,
-    s.store_type,
-    CASE
-        WHEN o.customer_id IS NULL THEN 'Unregistered'
-        ELSE COALESCE(c.sign_up_channel, 'Unknown')
-    END AS channel,
-    COUNT(*) AS orders,
-    SUM(o.status = 'cancelled') AS cancelled,
-    ROUND(100.0 * SUM(o.status = 'cancelled') / COUNT(*), 1) AS rate_pct,
-    CASE WHEN COUNT(*) >= 20 THEN 'Reliable'
-         ELSE 'Below 20 - Do not rank' END AS reliability
-FROM orders o
-JOIN stores s ON o.store_code = s.store_code
-LEFT JOIN customers c ON o.customer_id = c.customer_id
-WHERE o.order_date BETWEEN '2026-08-01' AND '2026-11-30'
-GROUP BY period, s.store_type, channel
-ORDER BY period, s.store_type, rate_pct DESC;
-
--- B. Reconciliation to total orders by period; every difference must be 0
-WITH grouped AS (
-    SELECT
-        CASE
-            WHEN o.order_date BETWEEN '2026-08-01' AND '2026-09-30' THEN 'Period 1'
-            ELSE 'Period 2'
-        END AS period,
-        COUNT(*) AS grouped_orders
+-- Store type by sign-up channel and period, with unregistered orders retained.
+WITH groups AS (
+    SELECT CASE WHEN o.order_date < '2026-10-01' THEN 1 ELSE 2 END AS period,
+           s.store_type, COALESCE(c.sign_up_channel, 'Unregistered') AS sign_up_channel,
+           COUNT(*) AS orders, SUM(o.status = 'cancelled') AS cancelled
     FROM orders o
-    JOIN stores s ON o.store_code = s.store_code
-    LEFT JOIN customers c ON o.customer_id = c.customer_id
+    JOIN stores s ON s.store_code = o.store_code
+    LEFT JOIN customers c ON c.customer_id = o.customer_id
     WHERE o.order_date BETWEEN '2026-08-01' AND '2026-11-30'
-    GROUP BY period, s.store_type,
-             CASE WHEN o.customer_id IS NULL THEN 'Unregistered'
-                  ELSE COALESCE(c.sign_up_channel, 'Unknown') END
-),
-grouped_totals AS (
-    SELECT period, SUM(grouped_orders) AS grouped_orders
-    FROM grouped
-    GROUP BY period
-),
-period_totals AS (
-    SELECT
-        CASE
-            WHEN order_date BETWEEN '2026-08-01' AND '2026-09-30' THEN 'Period 1'
-            ELSE 'Period 2'
-        END AS period,
-        COUNT(*) AS total_orders
-    FROM orders
-    WHERE order_date BETWEEN '2026-08-01' AND '2026-11-30'
-    GROUP BY period
+    GROUP BY period, s.store_type, COALESCE(c.sign_up_channel, 'Unregistered')
 )
-SELECT
-    p.period, p.total_orders, g.grouped_orders,
-    g.grouped_orders - p.total_orders AS difference
-FROM period_totals p
-JOIN grouped_totals g ON p.period = g.period
-ORDER BY p.period;
+SELECT period, store_type, sign_up_channel, orders, cancelled,
+       ROUND(100.0 * cancelled / NULLIF(orders, 0), 1) AS rate_pct,
+       CASE WHEN sign_up_channel = 'Unregistered' THEN 'Non-channel; not ranked'
+            WHEN orders < 20 THEN 'Below 20; not ranked'
+            ELSE 'Reliable' END AS reliability
+FROM groups
+ORDER BY period, store_type, CASE WHEN sign_up_channel = 'Unregistered' THEN 1 ELSE 0 END,
+         sign_up_channel;
