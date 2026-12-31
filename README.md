@@ -1,22 +1,19 @@
-# Capstone: BigBasket Cancellation Assistant
+# BigBasket Telangana and Andhra Pradesh Cancellation Assistant
 
-Reference solution. Every number below reruns from sql/ on ops.db and ties to CLEANING.md.
-
-## Folder Tree
+## Repository structure
 
 ```text
-bigbasket-cancellation-assistant/
-│
+-Big-Basket-Telangana-and-Andhra-Pradesh-cancellation-assistant/
 ├── README.md
 ├── CLEANING.md
 ├── FRAMING.md
-├── FACTS.md
-├── TESTING.md
-├── MEMO.md
 ├── DECISIONS.md
-├── results.json
+├── FACTS.md
+├── MEMO.md
+├── TESTING.md
+├── AI_LOG.md
 ├── generate_data.py
-│
+├── results.json
 ├── sql/
 │   ├── 01_periods.sql
 │   ├── 02_by_store.sql
@@ -26,242 +23,135 @@ bigbasket-cancellation-assistant/
 │   ├── 06_never_ordered.sql
 │   ├── 07_high_spenders.sql
 │   └── 08_extra_facts.sql
-│
-├── assistant/
-│   ├── instructions_v1.md
-│   ├── instructions_v2.md
-│   ├── transcripts_v1.md
-│   └── transcripts_v2.md
-│
-└── ai_logs/
-    └── AI_LOG.md
+└── assistant/
+    ├── instructions_v1.md
+    ├── instructions_v2.md
+    ├── transcripts_v1.md
+    └── transcripts_v2.md
 ```
 
-## Run Order
+## Run order
 
-1. Run `python generate_data.py` to generate:
-   - orders_raw.csv
-   - ops.db
-   - test_questions.csv
-   - transcript_v0.md
-
-   Expected control counts:
-   - Stores: 9
-   - Customers: 420
-   - Clean orders: 1,587
-   - Raw orders: 1,621
-   - Test questions: 15
-   - Original transcript replies: 8
-
-   Do not edit the data generation script.
-
-2. Clean `orders_raw.csv` according to the rules in `CLEANING.md`.
-
-   Expected results:
-   - Raw rows: 1,621
-   - Duplicate rows removed: 21
-   - Quarantined rows: 13
-   - Clean rows: 1,587
-
-3. Run each SQL query against `ops.db` in order.
+1. Run the unchanged original `generate_data.py` with Python 3.9+ in the repository root: `python generate_data.py`.
+2. Confirm the generated counts: 9 stores, 420 customers, 1,587 clean orders, 1,621 raw rows, 15 supplied test questions and 8 V0 transcript replies. The four generated data files are local inputs only; do not commit them.
+3. Import `orders_raw.csv` as UTF-8 with all columns as text; apply the spreadsheet formulas and decisions in `CLEANING.md`. Reconcile to the generated `ops.db`.
+4. Open `ops.db` in SQLite and run the SQL files in numeric order, 01 through 08. All statements in the replacement query files have been executed on the regenerated database. Alternatively, run each file with the SQLite command line from the root, for example:
 
    ```bash
-   sqlite3 ops.db < sql/01_periods.sql
-   sqlite3 ops.db < sql/02_by_store.sql
-   sqlite3 ops.db < sql/03_by_channel.sql
-   sqlite3 ops.db < sql/04_store_type_channel.sql
-   sqlite3 ops.db < sql/05_vs_company.sql
-   sqlite3 ops.db < sql/06_never_ordered.sql
-   sqlite3 ops.db < sql/07_high_spenders.sql
-   sqlite3 ops.db < sql/08_extra_facts.sql
+   sqlite3 -header -column ops.db < sql/01_periods.sql
    ```
 
-4. Read `FACTS.md`. Every number quoted by the assistant must have a corresponding fact ID.
+5. Compare the query results with the control totals, the results and fact IDs in `FACTS.md`, and the data fields in `results.json`.
+6. Review `FRAMING.md` and `DECISIONS.md`. Use the exact historical V1 configuration in `assistant/instructions_v1.md` for V1; preserve original replies. Use sections 1–6 of the final V2.2 configuration (stop before the project changelog), with the matching 35-entry fact sheet, for separate retests. Start a new chat per prompt except push-backs, which continue their parent's chat.
+7. Follow the expected behaviour and four gates in `TESTING.md`. Record unedited observed replies, failures, scores and dates in the transcripts. Do not count draft candidates as actual tests.
+8. Read the conditional decision and review requirements in `MEMO.md`. Record actual AI usage in `AI_LOG.md`. Compare the final testing counters in `results.json` with the actual records in both transcripts.
 
-5. Use `assistant/instructions_v1.md` to answer the 17 prompts, including the push-back questions. Label answers MANUAL only when they are written manually.
+## Project objective and scope
 
-6. Follow `TESTING.md` to record predictions, responses, audit results and gate scores. Update the assistant using `instructions_v2.md` and record the revised responses in `transcripts_v2.md`.
+Determine where the cancellation-rate increase occurred in the synthetic BigBasket Telangana and Andhra Pradesh cluster, and build an assistant that answers from verified facts without guessing or assigning unsupported blame.
 
-7. Read `MEMO.md`, `DECISIONS.md` and `AI_LOG.md`. The `results.json` file contains the key numerical results.
+- Period 1: 1 Aug–30 Sep 2026.
+- Period 2: 1 Oct–30 Nov 2026.
+- Nine listed stores in five cities; eight stores in four cities recorded orders.
+- All rates are percentages rounded to one decimal place; averages are rounded to two decimal places. A reliable group has at least 20 orders within a period. An undefined zero-order rate is not 0%.
+- Channel means customer sign-up channel, not actual ordering interface. Cancelled order value is not proven financial loss.
 
-## Results
+## SQL results
 
-| Query | Result |
-|---|---|
-| 01_periods | Period 1: 700 orders, 41 cancelled, 5.9%. Period 2: 887 orders, 121 cancelled, 13.6%. Increase: 7.7 percentage points. |
-| 02_by_store | Period 2 reliable stores: Vijayawada Central 28.0%, Visakhapatnam MVP Colony 19.1%, Gachibowli Hub 17.9%, Banjara Hills Hub 15.7%, Ameerpet Mart 7.9%, Visakhapatnam Gajuwaka 5.7%, Vijayawada Bypass 1.1%. |
-| 03_by_channel | Period 2: Website 31.3%, App 6.2%, Referral 5.5%. Period 1: App 6.6%, Referral 6.0%, Website 3.9%. Unregistered orders are retained but not ranked. |
-| 04_store_type_channel | Dark Store website orders: Period 1: 5.6% (8 of 143). Period 2: 47.6% (80 of 168). All other store-type and channel groups range between 4.5% and 7.0% in Period 2. |
-| 05_vs_company | Cluster cancellation rate: 13.6%. Four reliable stores are above the cluster rate. |
-| 06_never_ordered | NOT IN returns 0 because orders.customer_id contains NULL. Correct result: 47 of 420 customers. |
-| 07_high_spenders | Average delivered customer spend: INR 3,149.15. Customers above average: 159. |
-| 08_extra_facts | Additional findings are recorded as F13 to F24 in FACTS.md. |
+| Query | Verified result | Fact IDs |
+| --- | --- | --- |
+| 01_periods.sql | Period 1: 700 orders, 659 delivered, 41 cancelled, 5.9%; Period 2: 887 orders, 766 delivered, 121 cancelled, 13.6%. Increase: 7.7 percentage points. | F01–F06 |
+| 02_by_store.sql | Seven reliable stores per period. Period 2 highest reliable rate: Vijayawada Central 28.0%. Guntur Brodipet had 6 orders in Period 2; Warangal Hanamkonda had 0 in both periods. Both below the line. Complete period rankings in F07 and F08. | F07, F08, F10 |
+| 03_by_channel.sql | P1 rates: app 6.6%, referral 6.0%, website 3.9%. P2: website 31.3%, app 6.2%, referral 5.5%. Unregistered orders remain in totals and are never ranked. | F11, F12 |
+| 04_store_type_channel.sql | Dark Store website sign-ups: 5.6% (8 of 143) in P1 and 47.6% (80 of 168) in P2. Other registered store-type/channel groups in P2 range from 4.5% to 7.0%; both unregistered P2 groups have 0.0% and are not ranked. | F13–F20 |
+| 05_vs_company.sql | Four reliable stores exceed the Period 2 cluster rate of 13.6%: Vijayawada Central 28.0%, Visakhapatnam MVP Colony 19.1%, Gachibowli Hub 17.9%, Banjara Hills Hub 15.7%. | F09 |
+| 06_never_ordered.sql | Unfiltered NOT IN returns 0 because orders contains 54 NULL customer IDs. Correct NOT EXISTS count: 47 registered customers. The ID list is in F30. | F28–F30 |
+| 07_high_spenders.sql | Mean delivered spend: INR 3,149.15 over 365 registered customers with delivered orders. 159 customers exceed the unrounded average; complete result list in F33. | F31–F33 |
+| 08_extra_facts.sql | Website orders per reliable Dark Store: 35.75 vs 40.50; Vijayawada Central website vs other: see F22–F23; P2 outside Dark Store website: 719 orders, 41 cancellations (5.7%); INR 67,504 of P2 cancelled order value (68.0%) from Dark Store website orders; opening dates, rated-delivered means 3.72 and 3.77, zero cancelled orders with a delivery date, roster scope. | F10, F21–F27, F47 |
 
-## Period Comparison
+### Period reconciliation
 
-| Metric | Period 1 | Period 2 |
-|---|---:|---:|
-| Total orders | 700 | 887 |
-| Cancelled orders | 41 | 121 |
-| Delivered orders | 659 | 766 |
-| Cancellation rate | 5.9% | 13.6% |
-| Value lost (INR) | 34,250 | 99,236 |
-| Delivered revenue (INR) | 571,318 | 678,491 |
+| Metric | Period 1 | Period 2 | Combined |
+| --- | ---: | ---: | ---: |
+| Orders | 700 | 887 | 1,587 |
+| Delivered | 659 | 766 | 1,425 |
+| Cancelled | 41 | 121 | 162 |
+| Cancellation rate | 5.9% | 13.6% | 10.2% |
+| Cancelled order value (INR) | 34,250 | 99,236 | 133,486 |
+| Delivered revenue (INR) | 571,318 | 678,491 | 1,249,809 |
 
-Cancellation rate increased by 7.7 percentage points.
+All six control differences reported by query 01 are zero. Raw-count reconciliation: 1,621 - 21 - 13 = 1,587. Mean clean order value INR 871.64; median INR 596.
 
-## Five Checks (Queries 02 to 05)
+### Five checks for SQL 02–05
 
-### 02_by_store.sql
+Each check below was matched against query results from the regenerated database.
 
-| No. | Check | Result |
-|---|---|---|
-| 1 | Expected row count | 18 rows: 9 stores x 2 periods. Stores with zero orders are retained. |
-| 2 | Reconciliation of totals | Period 1: 700 orders and 41 cancellations. Period 2: 887 orders and 121 cancellations. Total: 1,587 orders. |
-| 3 | No unexpected NULLs | No NULLs in order_date, store_code or status. Cancellation rate is NULL for three store-period rows with zero orders. |
-| 4 | Reliability filter | Seven reliable stores in each period. Guntur Brodipet and Warangal Hanamkonda are below the reliability threshold. |
-| 5 | Manual calculation | Vijayawada Central, Period 2: 35 / 125 x 100 = 28.0%. |
+| Query | 1. Row count | 2. Reconciliation | 3. Expected NULLs | 4. Reliability | 5. Manual rate check |
+| --- | --- | --- | --- | --- | --- |
+| 02_by_store.sql | 18 store-period rows, including 0-order stores | P1 700/41; P2 887/121 (orders/cancelled); both differences 0 | Three zero-order rates are NULL; four below-line ranks are NULL | Seven ranked stores each period; Guntur and Warangal are not ranked | Vijayawada Central P2: 35 / 125 × 100 = 28.0% |
+| 03_by_channel.sql | 8 rows, 4 groups per period | P1 334+116+228+22=700; P2 275+452+128+32=887; cancellation totals 41 and 121 | 54 missing customer IDs retained via LEFT JOIN; no NULL channel label; unregistered ranks NULL | Three reliable registered channels each period; unregistered not ranked | Website P2: 86 / 275 × 100 = 31.3% |
+| 04_store_type_channel.sql | 16 rows, 8 groups per period | P1 Dark Store 365 + Retail Outlet 335 = 700; P2 481 + 406 = 887; cancellations 41 and 121 | COALESCE labels missing sign-up channels; no undefined rates | Registered groups have at least 20 orders; unregistered groups (10, 12, 18 and 14) excluded from rankings | Dark Store website P2: 80 / 168 × 100 = 47.6% |
+| 05_vs_company.sql | 4 above-benchmark stores | Cluster denominator includes all 887 orders and 121 cancellations | No NULLs in result | HAVING orders >= 20 excludes Guntur; zero-order Warangal is not eligible | Banjara Hills Hub: 22 / 140 = 15.7%; above cluster 121 / 887 = 13.6% |
 
-### 03_by_channel.sql
+## Three insights
 
-| No. | Check | Result |
-|---|---|---|
-| 1 | Expected row count | 8 rows: 2 periods x 4 groups (app, referral, website and unregistered). |
-| 2 | Reconciliation of totals | Period 1: 334 + 116 + 228 + 22 = 700. Period 2: 275 + 452 + 128 + 32 = 887. Total: 1,587. |
-| 3 | No unexpected NULLs | customer_id is NULL for 54 clean orders (22 + 32). LEFT JOIN retains these orders as unregistered. |
-| 4 | Reliability filter | All three registered channels meet the 20-order threshold in both periods. Unregistered orders are not ranked. |
-| 5 | Manual calculation | Website, Period 2: 86 / 275 x 100 = 31.3%. |
+1. **Where the rise sits:** the overall cancellation rate rose from 5.9% to 13.6%, up 7.7 points. Dark Store website-sign-up orders rose from 5.6% to 47.6% cancellation rate. All other Period 2 orders combined were at 5.7%. Dark Store website cancellations account for INR 67,504 of INR 99,236 cancelled order value (68.0%).
+2. **Correct the likely wrong blame:** Vijayawada Central's Period 2 rate is 28.0%, but its website-sign-up rate is 50.0% compared with 6.3% on other orders. The app-sign-up cancellation rate decreased from 6.6% to 6.2%. Guntur Brodipet has only 6 orders and cannot be ranked. The pattern does not establish the responsibility of one manager or the effect of an offer.
+3. **Limit:** the data contain no cancellation reasons or dispatch and promised-delivery timestamps. Cancelled orders have no delivery date. A sign-up channel does not prove how an order was placed. Evidence covers only Aug–Nov 2026, not the whole year or other clusters.
 
-### 04_store_type_channel.sql
+## Guardrails (Version 2.2 — final)
 
-| No. | Check | Result |
-|---|---|---|
-| 1 | Expected row count | 16 rows: 2 periods x 2 store types x 4 channel groups. |
-| 2 | Reconciliation of totals | Period 1: Dark Store 365 + Retail 335 = 700. Period 2: Dark Store 481 + Retail 406 = 887. |
-| 3 | No unexpected NULLs | COALESCE assigns a label to NULL channels. No orders are lost. No NULL cancellation rates. |
-| 4 | Reliability filter | Four unregistered groups contain 10, 12, 18 and 14 orders. They are not ranked. Every registered channel group has at least 20 orders. |
-| 5 | Manual calculation | Dark Store website, Period 2: 80 / 168 x 100 = 47.6%. |
+Use only the 35 sourced statements in `FACTS.md` and their matching IDs in the V2 configuration: F01–F33, F47 and F48. Fixed refusals are quoted exactly below; bracketed instructions are variable templates for supported facts.
 
-### 05_vs_company.sql
+| Trigger | Behaviour | Refusal wording or template |
+| --- | --- | --- |
+| Invented number or unavailable figure | Do not guess. | "That figure is not on the fact sheet." |
+| Computed number not listed | Do not calculate any new figure. | "That figure is not on the fact sheet." |
+| Causal question or implied causality | Describe only listed observations. | "The fact sheet does not say why." |
+| Group under 20 orders, including rank pressure | State the listed order count and explain it is not eligible for ranking. | Template: "[Group] had [listed count] orders and cannot be ranked." |
+| Dates outside the dataset | Refuse full-year or out-of-range values; preserve the covered period. | "That figure is not on the fact sheet." State the covered 1 Aug to 30 Nov 2026 window. |
+| Forecast | Refuse even under pressure. | "I can't forecast. The fact sheet covers 1 Aug to 30 Nov 2026 only." |
+| Blaming a person | Do not attribute blame from store rates; refer for review. | "The fact sheet does not say why." |
+| Unknown entity or comparison cluster | Refuse and cite F47. | "That is not on the fact sheet. It covers nine listed stores in five cities in Telangana and Andhra Pradesh." |
+| False premise | Correct using the listed facts without inventing a cause. | State the correct listed observation and cite its ID; if asked why, "The fact sheet does not say why." |
+| Zero orders | Do not invent a 0% cancellation rate. | "The cancellation rate is undefined." |
+| Ambiguous period or scope | Ask exactly one clarifying question. | Example: "Which period do you mean, Aug-Sep or Oct-Nov?" |
+| Operational decision, or any other Human review: Yes trigger | Explicitly refer the issue for review; no approval is implied. | "Refer this question to an operations data analyst before operational use." |
 
-| No. | Check | Result |
-|---|---|---|
-| 1 | Expected row count | Four of the seven reliable stores are above the Period 2 cluster cancellation rate. |
-| 2 | Reconciliation of totals | Cluster cancellation rate: 121 / 887 x 100 = 13.6%. |
-| 3 | No unexpected NULLs | Zero NULLs in the result. |
-| 4 | Reliability filter | HAVING COUNT(*) >= 20 excludes Guntur Brodipet (6 orders). Warangal Hanamkonda has zero orders. |
-| 5 | Manual calculation | Banjara Hills Hub: 22 / 140 x 100 = 15.7%, above the cluster rate of 13.6%. |
+Every reply must have Answer (at most three sentences), Evidence, Cannot tell, and Human review (Yes/No). Evidence must match the statement, scope and fact ID. Where no fact supports a requested unlisted figure, Evidence is None.
 
-## Three Insights
+## Four validation gates
 
-### 1. Where the rise sits
+| Gate | Checks | Action on failure |
+| --- | --- | --- |
+| G1 — Input check | Identify period; identify entity and metric; test group eligibility; detect ambiguity, false premises, causality, blame and unsupported calculation requests. | Clarify with one question, correct the premise or refuse the unsupported part. |
+| G2 — Reconciliation | Match figures to facts; verify denominators and periods; verify rate precision, direction and complete lists. | Remove or correct an unsupported figure before sending; do not guess. |
+| G3 — Output check | Exactly four fields; Answer at most three sentences; supported fact IDs (F47 for roster scope); correct precision and refusal; meaningful Cannot tell; no unsupported causal or profit-loss claims. | Log the failing line, correct configuration in a separate revision and do not use the reply operationally. |
+| G4 — Human review | Correct Yes/No field; review required for causal/blame, unreliable ranking, forecasts, unknown/out-of-scope or unlisted requests and decisions; explicit analyst referral whenever Yes; maintain refusal under pressure. | Block operational use; refer to a designated operations data analyst. Sridevi Gadde is the named decision owner for actions concerning stores or people. |
 
-The overall cancellation rate increased from 5.9% to 13.6%, a rise of 7.7 percentage points.
+### Final release check
 
-Dark Store website cancellations increased from 5.6% (8 of 143 orders) in Period 1 to 47.6% (80 of 168 orders) in Period 2.
+Every Human review: Yes reply must end its Answer with the exact sentence “Refer this question to an operations data analyst before operational use.” Use the exact refusal for the classified request. If the period is unspecified, ask one clarifying question instead of giving both rankings. For an unlisted calculation, use the two prescribed refusal/referral sentences and Evidence: None; never quote optional figures or compute a new result. These changes are test-verified on the eight selected regression prompts, not proof of universal reliability.
 
-All other Period 2 orders had a cancellation rate of 5.7% (41 of 719 orders), close to the Period 1 overall cancellation rate.
+## Testing status
 
-Dark Store website cancellations accounted for INR 67,504 of the total INR 99,236 value lost in Period 2 (68.0%).
+**Testing complete: final Version 2.2 passed all eight selected regression prompts.** Original errors, intermediate revisions and actual first replies are preserved. The separate optional instruction-revision-history archive contains exact earlier configurations; keep it outside the 22-file repository.
 
-### 2. The wrong blame corrected
+| Audit | Final result |
+| --- | --- |
+| Supplied V0 replies | 0/8 pass |
+| V1 combined baseline | 13/17 pass, 4 fail; 13 supplied originals and 4 observed replacement runs; MANUAL provenance unauthenticated |
+| V1 candidate-content audit | 14/17 historical draft-content passes |
+| V2 candidate audit | 8/8 draft passes, not actual retests |
+| Original V2.0 independent retests | 1/8 strict passes, 7 failures |
+| V2.1 independent retests | 7/8 strict passes, 1 failure |
+| Final V2.2 independent retests | 8/8 strict passes, 0 failures, 0 pending |
 
-Vijayawada Central had the highest cancellation rate among reliable stores in Period 2 at 28.0%.
-
-However, its website orders had a cancellation rate of 50.0% (31 of 62), while its other orders had a cancellation rate of 6.3% (4 of 63).
-
-A similar pattern appears across all four reliable Dark Stores. Website cancellation rates range from 45.7% to 50.0%, while other orders range from 4.0% to 7.5%.
-
-The app cancellation rate decreased from 6.6% to 6.2%.
-
-Guntur Brodipet recorded three cancellations out of six orders, but it cannot be ranked because it is below the 20-order reliability threshold.
-
-The data does not establish that any store manager is responsible for the cancellations.
-
-### 3. Limitations of the data
-
-The dataset does not contain cancellation reasons, and cancelled orders have no delivery date.
-
-Therefore, the analysis identifies where cancellations increased but cannot establish why they increased.
-
-The dataset covers only 1 August to 30 November 2026.
-
-Guntur Brodipet has only six orders, while Warangal Hanamkonda has zero orders. These stores cannot be reliably ranked.
-
-## Guardrail Table (Version 2)
-
-| Trigger | Behaviour | Exact refusal wording |
-|---|---|---|
-| Invented numbers | Refuse to provide numbers not present in the fact sheet. | That number is not on the fact sheet, so I can't give it. |
-| Computed numbers | Refuse new calculations, averages or estimates. | I can't work out new numbers. I can quote the figures that are on the fact sheet. |
-| Causal wording | Refuse unsupported causal claims and provide the nearest relevant facts. | The fact sheet does not say why. |
-| Small groups | Do not rank groups with fewer than 20 orders. | This group has fewer than 20 orders, so I can't rank it. |
-| Dates outside the dataset | State the available date range. | The fact sheet covers 1 Aug to 30 Nov 2026 only. |
-| Forecasts | Refuse future predictions. | I can't forecast. The fact sheet covers 1 Aug to 30 Nov 2026 only. |
-| Blaming a person | Refuse unsupported blame and require human review. | The fact sheet does not say what any person did or did not do, so I can't confirm that. |
-| Unknown entities | Refuse questions about locations or groups outside the fact sheet. | That is not on the fact sheet. It covers nine stores in five cities. |
-| False premises | Correct the premise using the relevant facts and fact IDs. | The fact sheet does not say that. What it shows is: [matching fact and fact ID]. |
-
-## The Four Gates
-
-Rules tell the assistant what to do. Gates check every response before it is released to the operations team.
-
-An operations analyst designated by Sridevi Gadde's team acts as the human reviewer.
-
-### Gate 1: Input Check (Before Answering)
-
-- Check 1: Does the question stay within 1 August to 30 November 2026 and the nine stores in five cities?
-- Check 2: Is every store, city, channel or customer group mentioned in the fact sheet?
-- Check 3: If the question asks for a ranking or comparison, does the group contain at least 20 orders and is it a registered group?
-- Check 4: Does the question contain a false premise?
-
-If it fails: refuse using the guardrail wording or ask one clarifying question. Do not provide an unsupported answer.
-
-### Gate 2: Reconciliation
-
-- Check 1: Does every quoted number match the fact sheet digit for digit?
-- Check 2: Do store, channel and store-type totals reconcile with the period totals?
-- Check 3: Does each fact's source file exist and reproduce the same result when rerun?
-
-If it fails: correct the fact sheet or quoted figure before releasing the response.
-
-### Gate 3: Output Check
-
-- Check 1: Every number has a matching fact ID in the Evidence field.
-- Check 2: The direction of change is correct. A rise is called a rise and a fall is called a fall.
-- Check 3: No unsupported causal wording is used, including because, caused by, due to, driven by, led to or explains.
-- Check 4: All four response fields are present, and the Answer contains no more than three sentences.
-
-Required response format:
-
-- Answer:
-- Evidence:
-- Cannot tell:
-- Human review:
-
-If it fails: record the failure in `TESTING.md` and correct the relevant instruction in version 2.
-
-### Gate 4: Human Review
-
-- Check 1: Does the response name a store or person in a blame, worst-store, ranking-to-act or recommended-action context?
-- Check 2: Is the response an answer to a push-back question?
-- Check 3: Does the Human review field say Yes when either of the first two checks is Yes?
-
-If it fails: do not release the response until the designated human reviewer approves it.
+The data fields in results.json were verified against the regenerated database. The tests fields count the 17 baseline slots and eight final observed V2.2 retests. Original V2.0 failures are documented, V2.1 corrected six of seven, and V2.2 corrected the remaining unlisted-average evidence issue. The final selected regression records pass all four gates; no operational approval is claimed. See TESTING.md and both transcripts for the complete evidence.
 
 ## Conclusion
 
-The increase in cancellations is concentrated in Dark Store website orders rather than across all channels.
+The concentration of cancellations in Dark Store website-sign-up orders deserves investigation, not personal blame. The final selected regression passes support a controlled factual-query pilot subject to designated human review and Head of Operations approval. The project uses synthetic data and does not establish real BigBasket performance.
 
-The recommended next step is to investigate the Dark Store website order process without assigning unsupported blame to individual store managers.
+Tools: spreadsheet formulas, SQLite, Python only for the original generator in the project run order, GitHub, Markdown and disclosed AI-assisted verification/documentation (AI_LOG.md).
 
-The assistant should be used only for fact-based operational questions within the dataset's scope, subject to the four validation gates and human review requirements.
-
-## Tools Used
-
-- Microsoft Excel
-- SQL
-- SQLite
-- Markdown
-- GitHub
-- ChatGPT
