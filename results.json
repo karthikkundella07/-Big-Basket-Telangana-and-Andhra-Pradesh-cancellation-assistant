@@ -46,7 +46,7 @@
   "tests": {
     "prompts": 17,
     "v1_pass": 13,
-    "v2_pass_on_rerun": 8,
-    "rerun": 8
+    "v2_pass_on_rerun": 17,
+    "rerun": 17
   }
 }
