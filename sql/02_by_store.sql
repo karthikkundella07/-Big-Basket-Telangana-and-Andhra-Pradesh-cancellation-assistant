@@ -1,4 +1,9 @@
--- Both periods and every listed store, including stores with zero orders.
+-- 02_by_store.sql
+-- Question: Which stores had the highest cancellation rates in each period?
+-- Must do: Include all nine stores in both periods; rank only groups with at least 20 orders.
+-- Run: sqlite3 ops.db < sql/02_by_store.sql
+
+-- A. Store-period counts, cancellation rates and reliable-store rankings.
 WITH periods(period, start_date, end_date) AS (
     VALUES (1, '2026-08-01', '2026-09-30'), (2, '2026-10-01', '2026-11-30')
 ),
@@ -30,5 +35,3 @@ FROM rates r
 LEFT JOIN reliable_ranks k ON k.period = r.period AND k.store_code = r.store_code
 ORDER BY r.period, CASE WHEN k.rate_rank IS NULL THEN 1 ELSE 0 END,
          k.rate_rank, r.store_code;
-
-     
