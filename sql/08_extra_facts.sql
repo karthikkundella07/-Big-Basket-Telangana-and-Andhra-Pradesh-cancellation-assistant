@@ -1,3 +1,8 @@
+-- 08_extra_facts.sql
+-- Question: Which additional facts clarify the cancellation increase and its limitations?
+-- Must do: Use the fixed periods; reproduce F10, F21–F27 and F47 from the database.
+-- Run: sqlite3 ops.db < sql/08_extra_facts.sql
+
 -- A. Mean website orders per reliable Dark Store; eligibility is based on
 -- ALL orders per store-period, not only website orders. Zero counts are retained.
 WITH periods(period, start_date, end_date) AS (
@@ -93,3 +98,5 @@ SELECT (SELECT COUNT(*) FROM stores) AS listed_stores,
        MIN(order_date) AS first_order_date, MAX(order_date) AS last_order_date
 FROM orders
 WHERE order_date BETWEEN '2026-08-01' AND '2026-11-30';
+
+      
