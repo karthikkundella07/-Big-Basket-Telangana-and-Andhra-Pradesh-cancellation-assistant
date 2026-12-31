@@ -20,7 +20,7 @@
 
 9. **Rates of zero orders:** A group with 0 orders has an undefined cancellation rate (NULL), not 0%. A group with orders but no cancellations has a cancellation rate of 0.0%.
 
-10. **Offline testing:** V0 passed 0/8. V1 has 13/17 combined strict baseline passes: 10 of 13 assessable supplied originals and 3 of 4 observed replacements. Four original records were unavailable and MANUAL provenance is unauthenticated. V2.0 had 1/8 actual passes, V2.1 7/8, and final V2.2 8/8 actual strict passes, zero failure and zero pending. All original and intermediate failed replies remain documented. These are selected regression prompts, not a claim of universal reliability or human approval.
+10. **Offline testing:** V0 passed 0/8. V1 has 13/17 combined strict baseline passes: 10 of 13 assessable supplied originals and 3 of 4 observed replacements. Four original records were unavailable and MANUAL provenance is unauthenticated. V2.0 had 1/8 actual passes, V2.1 7/8, and the historical selected V2.2 round 8/8 actual strict passes. A fresh V2.2 full-suite run passed 14/17 (7/8 selected subset; three failures). V2.3 passed 17/17 observed strict retests, including 8/8 selected, with zero failures and zero pending. All original and intermediate failed replies remain documented. These are known regression prompts, not a claim of universal reliability or human approval.
 
 11. **The human reviewer:** Sridevi Gadde, Head of Operations, is the named decision owner. An operations data analyst designated by her team is the proposed reviewer for flagged replies before operational use. No reviewer appointment or operational approval has been recorded.
 
@@ -55,7 +55,7 @@
 
 - **Why:** Reviewing every factual reply reduces efficiency. Reviewing only blame misses unsupported forecasts, unreliable comparisons and action requests. Human review protects against decisions that could unfairly affect stores or people.
 
-- **Validation:** Apply input check, reconciliation, output check and human review. Preserve the original Q4 and Q5 failures and the Q7 cross-file traceability failure (F32 was the scope fact in the historical V1 configuration, but F47 is the scope fact in the revised standalone sheet). The revised configuration matches the 35 retained facts. Every Human review: Yes reply must explicitly refer the issue to an operations data analyst before operational use. The observed V2.0 and V2.1 failures are retained. Final V2.2 uses a mandatory exact referral sentence, literal refusal, hard-stop clarification, and Evidence: None for unlisted calculations. All eight selected final retests passed.
+- **Validation:** Apply input check, reconciliation, output check and human review. Preserve the original Q4 and Q5 failures and the Q7 cross-file traceability failure (F32 was the scope fact in the historical V1 configuration, but F47 is the scope fact in the revised standalone sheet). The revised configuration matches the 35 retained facts. Every Human review: Yes reply must explicitly refer the issue to an operations data analyst before operational use. The observed V2.0 and V2.1 failures are retained. V2.2 used a mandatory exact referral sentence, literal refusal, hard-stop clarification, and Evidence: None for unlisted calculations. The fresh V2.2 audit revealed missing evidence in P2 and Q9 and unnecessary review in Q12. V2.3 requires relevant descriptive observations and IDs in causal and blame refusals, preserves them during pressure, and treats supported zero-denominator factual questions as No unless action/ranking or other review triggers are requested. All 17 actual V2.3 retests passed.
 
 ## Additional decisions
 
@@ -86,5 +86,5 @@ The uploaded `orders.db(2).csv` contains 1,621 rows and matches the original cap
 
 The raw CSV has store codes and customer IDs, not store names, store types or sign-up channels. The store and customer lookup tables from the unchanged generator provide these fields. The store lookup maps 042 to Ameerpet Mart; the CSV itself identifies 042 in Hyderabad.
 
-Sources: uploaded CSV, unchanged capstone generator, regenerated database, FACTS.md, instructions_v1.md, TESTING.md and transcripts_v2.md. The data controls and all eight replacement SQL files were executed against the database regenerated from the original script. All three eight-prompt independent V2 rounds are recorded (1/8, 7/8, 8/8); final V2.2 has zero failed or pending selected retests. No human approval has occurred.
+Sources: uploaded CSV, unchanged capstone generator, regenerated database, FACTS.md, instructions_v1.md, TESTING.md and transcripts_v2.md. The data controls and all eight replacement SQL files were executed against the database regenerated from the original script. The three historical eight-prompt V2 rounds (1/8, 7/8, 8/8), fresh V2.2 full-suite run (14/17), and final V2.3 full-suite run (17/17, including 8/8 selected) are recorded separately. No human approval has occurred.
 
