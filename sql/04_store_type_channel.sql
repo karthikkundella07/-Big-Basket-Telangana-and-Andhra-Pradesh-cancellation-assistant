@@ -1,4 +1,9 @@
--- Store type by sign-up channel and period, with unregistered orders retained.
+-- 04_store_type_channel.sql
+-- Question: Which store-type and sign-up-channel combinations carry the rise in cancellations?
+-- Must do: Include unregistered orders; show reliability within each period.
+-- Run: sqlite3 ops.db < sql/04_store_type_channel.sql
+
+-- A. Orders, cancellations, rates and reliability by store type, sign-up channel and period.
 WITH groups AS (
     SELECT CASE WHEN o.order_date < '2026-10-01' THEN 1 ELSE 2 END AS period,
            s.store_type, COALESCE(c.sign_up_channel, 'Unregistered') AS sign_up_channel,
