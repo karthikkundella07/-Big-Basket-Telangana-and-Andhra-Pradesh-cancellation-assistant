@@ -1,3 +1,9 @@
+-- 03_by_channel.sql
+-- Question: How did cancellation rates change by customer sign-up channel?
+-- Must do: Retain unregistered orders separately; never rank them as a sign-up channel.
+-- Run: sqlite3 ops.db < sql/03_by_channel.sql
+
+-- A. Channel-period counts, cancellation rates and reliable-channel rankings.
 -- Channel means customer sign-up channel, not actual ordering interface.
 -- LEFT JOIN retains unregistered orders; they are never ranked.
 WITH channel_counts AS (
@@ -28,8 +34,3 @@ FROM rates r
 LEFT JOIN ranked k ON k.period = r.period AND k.sign_up_channel = r.sign_up_channel
 ORDER BY r.period, CASE WHEN k.rate_rank IS NULL THEN 1 ELSE 0 END,
          k.rate_rank, r.sign_up_channel;
-
-  
-               
-       
-    
