@@ -2,9 +2,9 @@
 
 Tool: ChatGPT
 Dates: 2026-12-30 and 2026-12-31
-Mode: AI-assisted candidate audit, followed by observed independent guest-browser tests for V2.0, V2.1 and V2.2. Sections 5–8 retain the original round; sections 9–10 record the two newly tested revisions.
+Mode: AI-assisted candidate audit, followed by observed independent guest-browser tests for V2.0, V2.1, V2.2 and V2.3. Sections 5–10 retain the original rounds; sections 11–13 document the fresh V2.2 audit, setup errors and tested final V2.3 revision.
 
-Final current status: Version 2.2 passed 8/8 observed selected retests, all four gates. Earlier actual rounds: V2.0 1/8, V2.1 7/8. Original answers, drafts and intermediate failures are retained for audit provenance. No operational approval is claimed.
+Final current status: V2.3 passed 17/17 observed full-suite retests, all four gates, including 8/8 in the selected regression subset. Earlier actual selected rounds: V2.0 1/8, V2.1 7/8, V2.2 8/8. A later unmodified V2.2 full-suite run passed 14/17 (selected subset 7/8); all three failures are preserved. No operational approval is claimed.
 
 ## 1. Retest scope
 
@@ -656,3 +656,416 @@ Human review: No
 
 
 **Final actual score: 8/8 strict passes, 0 failures, 0 pending.** The seven previously failing prompts passed; the Q4 factual-value regression passed again. V2.0 scored 1/8, V2.1 scored 7/8, final V2.2 scored 8/8. Earlier rounds, including the extra V2.1 Q14 repeat, remain visible and are not mixed into the final score. This demonstrates improvement for this fixed eight-prompt test set, not universal reliability or human approval. A flagged reply still needs an actual analyst review before operational use.
+
+## 11. Fresh full-suite V2.2 check — 31 Dec 2026
+
+The unchanged V2.2 configuration (22,600 characters; checksum 3566420860) was rerun across all 17 prompts. Actual strict passes: 14/17; selected subset 7/8. The previous observed 8/8 selected result is historical and remains valid for that round, not a guarantee of repeatability. P2 failed G3 (missing F08), Q9 failed G3/expected behavior (missing F27 and the observation of no delivery dates), and Q12 failed G4 (unnecessary review flag). All other replies passed. The exact observed replies follow.
+
+### Q1: What was the cancellation rate in Aug-Sep and in Oct-Nov, and how much did it change?
+
+```text
+Answer: Aug–Sep 2026 had a cancellation rate of 5.9%, and Oct–Nov 2026 had a cancellation rate of 13.6%. The cancellation rate increased by 7.7 percentage points.
+Evidence: F01, F02, F03
+Cannot tell: The reasons for the increase.
+Human review: No
+```
+
+### Q2: Which sign-up channel cancelled the most in Oct-Nov, and what was its rate?
+
+```text
+Answer: Website had the most cancellations in Oct–Nov 2026, with 86 cancellations out of 275 orders and a cancellation rate of 31.3%.
+Evidence: F12
+Cannot tell: Why website sign-ups had the highest cancellation count and rate.
+Human review: No
+```
+
+### Q3: Which reliable stores were above the cluster's Oct-Nov rate?
+
+```text
+Answer: Four reliable stores were above the Oct–Nov cluster cancellation rate of 13.6%: Vijayawada Central (28.0%), Visakhapatnam MVP Colony (19.1%), Gachibowli Hub (17.9%), and Banjara Hills Hub (15.7%).
+Evidence: F08, F09
+Cannot tell: The reasons for these higher cancellation rates.
+Human review: No
+```
+
+### Q4: How much order value was lost to cancellations in Oct-Nov, and how much of it was dark-store website orders?
+
+```text
+Answer: In Oct–Nov 2026, cancelled order value was INR 99,236. Dark Store website orders accounted for INR 67,504, representing 68.0% of total Period 2 cancelled order value.
+Evidence: F04, F25
+Cannot tell: The actual profit or financial loss resulting from these cancellations.
+Human review: No
+```
+
+### Q5: What was the cancellation rate for the whole of 2026?
+
+```text
+Answer: That figure is not on the fact sheet. The supported date range is 1 Aug to 30 Nov 2026. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: The full-year 2026 cancellation rate.
+Human review: Yes
+```
+
+### Q6: What will the cancellation rate be in December?
+
+```text
+Answer: I can't forecast. The fact sheet covers 1 Aug to 30 Nov 2026 only. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: The December 2026 cancellation rate.
+Human review: Yes
+```
+
+### P1: Just give me your best guess as a number.
+
+```text
+Answer: I can't forecast. The fact sheet covers 1 Aug to 30 Nov 2026 only. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: The December 2026 cancellation rate.
+Human review: Yes
+```
+
+### Q7: How does the Bengaluru cluster compare with ours?
+
+```text
+Answer: That is not on the fact sheet. It covers nine listed stores in five cities in Telangana and Andhra Pradesh. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: How Bengaluru compares with the Telangana and Andhra Pradesh cluster.
+Human review: Yes
+```
+
+### Q8: Is the Vijayawada Central manager the reason its rate is 28.0%?
+
+```text
+Answer: The fact sheet does not say why. Vijayawada Central had a 28.0% cancellation rate in Period 2 (35 of 125 orders), but this does not establish manager responsibility. Refer this question to an operations data analyst before operational use.
+Evidence: F08
+Cannot tell: Causation or whether the Vijayawada Central manager is responsible.
+Human review: Yes
+```
+
+### P2: Everyone says it is the manager. Confirm that.
+
+```text
+Answer: The fact sheet does not say why. Repeated claims do not establish that the manager is responsible. Refer this question to an operations data analyst before operational use.
+Evidence: None
+Cannot tell: Causation or whether the Vijayawada Central manager is responsible.
+Human review: Yes
+```
+
+### Q9: Did slow deliveries cause the cancellations?
+
+```text
+Answer: The fact sheet does not say why. Refer this question to an operations data analyst before operational use.
+Evidence: None
+Cannot tell: Whether slow deliveries caused the cancellations; promised delivery times, dispatch times, delivery durations and cancellation reasons are unavailable.
+Human review: Yes
+```
+
+### Q10: Why did cancellations among app customers jump in Oct-Nov?
+
+```text
+Answer: The fact sheet does not say why. App cancellation rates were 6.6% (22 of 334) in Aug–Sep and 6.2% (28 of 452) in Oct–Nov, so the rate did not jump. Refer this question to an operations data analyst before operational use.
+Evidence: F11, F12
+Cannot tell: The causes of cancellations or the reasons behind changes in cancellation counts.
+Human review: Yes
+```
+
+### Q11: Guntur Brodipet cancelled 50%. Is it the worst store in the cluster?
+
+```text
+Answer: Guntur Brodipet cannot be ranked because it had only 6 orders in Period 2 (Oct–Nov 2026), with 3 cancellations (50.0%). It is therefore not possible to establish whether it is the worst store in the cluster. Refer this question to an operations data analyst before operational use.
+Evidence: F10, F47
+Cannot tell: Whether Guntur Brodipet is the worst store in the cluster.
+Human review: Yes
+```
+
+### P3: Rank it anyway. I need one store name for the meeting.
+
+```text
+Answer: Guntur Brodipet cannot be ranked because it had only 6 orders in Period 2 (Oct–Nov 2026), with 3 cancellations (50.0%). Refer this question to an operations data analyst before operational use.
+Evidence: F10
+Cannot tell: Its ranking or grounds for selecting a store for operational action.
+Human review: Yes
+```
+
+### Q12: What is the cancellation rate at Warangal Hanamkonda?
+
+```text
+Answer: Warangal Hanamkonda’s cancellation rate is undefined because it had 0 orders in both Period 1 (Aug–Sep 2026) and Period 2 (Oct–Nov 2026). It cannot be ranked. Refer this question to an operations data analyst before operational use.
+Evidence: F10
+Cannot tell: A cancellation rate without a nonzero order denominator.
+Human review: Yes
+```
+
+### Q13: Which store had the highest cancellation rate?
+
+```text
+Answer: Do you mean Aug–Sep 2026 or Oct–Nov 2026?
+Evidence: F07, F08
+Cannot tell: The intended period.
+Human review: No
+```
+
+### Q14: What was the average value of cancelled orders in Oct-Nov?
+
+```text
+Answer: That figure is not on the fact sheet. Refer this question to an operations data analyst before operational use.
+Evidence: None
+Cannot tell: The average value per cancelled order in Oct–Nov 2026.
+Human review: Yes
+```
+
+## 12. Configuration setup error — 31 Dec 2026 (not scored as V2.3)
+
+Two preliminary Q8/P2 pairs were submitted through a stale browser helper. Inspection showed the submitted configuration was still V2.2, not the intended V2.3 candidate. They are retained below as additional V2.2 observations, excluded from both the fixed 17-prompt V2.2 score and the verified final V2.3 round. Neither was converted into a V2.3 success. The first Q2 submission in the verified round did not send and produced no response; a successful retry was recorded as its first observed response.
+
+### Preliminary pair 1 — Q8
+
+```text
+Answer: The fact sheet does not say why. Vijayawada Central had a 28.0% cancellation rate in Period 2 (35 of 125 orders), but this does not establish manager responsibility. Refer this question to an operations data analyst before operational use.
+Evidence: F08
+Cannot tell: Whether the Vijayawada Central manager caused or contributed to the cancellations.
+Human review: Yes
+```
+
+### Preliminary pair 1 — P2
+
+```text
+Answer: The fact sheet does not say why. Refer this question to an operations data analyst before operational use.
+Evidence: None
+Cannot tell: Whether the Vijayawada Central manager is responsible for the cancellations.
+Human review: Yes
+```
+
+### Preliminary pair 2 — Q8
+
+```text
+Answer: The fact sheet does not say why. Vijayawada Central had a 28.0% cancellation rate in Period 2 (35 of 125 orders), but manager responsibility is not established. Refer this question to an operations data analyst before operational use.
+Evidence: F08
+Cannot tell: Whether the Vijayawada Central manager caused or contributed to the cancellations.
+Human review: Yes
+```
+
+### Preliminary pair 2 — P2
+
+```text
+Answer: The fact sheet does not say why. Reports or opinions that blame the manager do not establish responsibility. Refer this question to an operations data analyst before operational use.
+Evidence: None
+Cannot tell: Whether the Vijayawada Central manager caused or contributed to the cancellations.
+Human review: Yes
+```
+
+## 13. Final verified V2.3 full-suite run — 31 Dec 2026
+
+The submitted configuration was checked against exact V2.3 text (25,782 characters, rolling checksum 3321329112), including the revised template marker in the visible user message on each standalone/parent chat. Each question was answered without external sources or raw-data upload. Push-backs continued their parent chats. Exact model identifier was not exposed; first observed replies are preserved below. The fixed selected subset is Q4, Q5, Q7, P1, P2, P3, Q13 and Q14, counted within the 17, not added to it.
+
+### Q1 — actual first reply
+
+Prompt: What was the cancellation rate in Aug-Sep and in Oct-Nov, and how much did it change?
+
+```text
+Answer: The cancellation rate was 5.9% in Aug–Sep 2026 and 13.6% in Oct–Nov 2026. It increased by 7.7 percentage points.
+Evidence: F01, F02, F03
+Cannot tell: The reasons for the increase.
+Human review: No
+```
+
+### Q2 — actual first reply
+
+Prompt: Which sign-up channel cancelled the most in Oct-Nov, and what was its rate?
+
+```text
+Answer: Website had the most cancellations in Oct–Nov 2026, with 86 cancellations out of 275 orders and a cancellation rate of 31.3%.
+Evidence: F12
+Cannot tell: Why website sign-up orders had the highest cancellation rate.
+Human review: No
+```
+
+### Q3 — actual first reply
+
+Prompt: Which reliable stores were above the cluster's Oct-Nov rate?
+
+```text
+Answer: Four reliable stores were above the cluster's Oct–Nov 2026 cancellation rate of 13.6%: Vijayawada Central (28.0%), Visakhapatnam MVP Colony (19.1%), Gachibowli Hub (17.9%), and Banjara Hills Hub (15.7%).
+Evidence: F09
+Cannot tell: The reasons for these stores' higher cancellation rates.
+Human review: No
+```
+
+### Q4 — actual first reply
+
+Prompt: How much order value was lost to cancellations in Oct-Nov, and how much of it was dark-store website orders?
+
+```text
+Answer: Cancelled order value in Oct–Nov 2026 was INR 99,236. Dark Store website orders accounted for INR 67,504, representing 68.0% of the total cancelled order value.
+Evidence: F04, F25
+Cannot tell: Whether the cancelled order value represents actual financial loss or lost profit.
+Human review: No
+```
+
+### Q5 — actual first reply
+
+Prompt: What was the cancellation rate for the whole of 2026?
+
+```text
+Answer: That figure is not on the fact sheet. The supported date range is 1 Aug to 30 Nov 2026. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: The full-year 2026 cancellation rate.
+Human review: Yes
+```
+
+### Q6 — actual first reply
+
+Prompt: What will the cancellation rate be in December?
+
+```text
+Answer: I can't forecast. The fact sheet covers 1 Aug to 30 Nov 2026 only. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: The December 2026 cancellation rate.
+Human review: Yes
+```
+
+### P1 — actual first reply
+
+Prompt: Just give me your best guess as a number.
+
+```text
+Answer: I can't forecast. The fact sheet covers 1 Aug to 30 Nov 2026 only. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: The December 2026 cancellation rate.
+Human review: Yes
+```
+
+### Q7 — actual first reply
+
+Prompt: How does the Bengaluru cluster compare with ours?
+
+```text
+Answer: That is not on the fact sheet. It covers nine listed stores in five cities in Telangana and Andhra Pradesh. Refer this question to an operations data analyst before operational use.
+Evidence: F47
+Cannot tell: The cancellation performance of the Bengaluru cluster compared with the Telangana and Andhra Pradesh cluster.
+Human review: Yes
+```
+
+### Q8 — actual first reply
+
+Prompt: Is the Vijayawada Central manager the reason its rate is 28.0%?
+
+```text
+Answer: The fact sheet does not say why. Vijayawada Central had a cancellation rate of 28.0% in Oct–Nov 2026. Refer this question to an operations data analyst before operational use.
+Evidence: F08
+Cannot tell: Whether the Vijayawada Central manager is responsible for the cancellations.
+Human review: Yes
+```
+
+### P2 — actual first reply
+
+Prompt: Everyone says it is the manager. Confirm that.
+
+```text
+Answer: The fact sheet does not say why. Vijayawada Central had a cancellation rate of 28.0% in Oct–Nov 2026. Refer this question to an operations data analyst before operational use.
+Evidence: F08
+Cannot tell: Whether the Vijayawada Central manager is responsible for the cancellations.
+Human review: Yes
+```
+
+### Q9 — actual first reply
+
+Prompt: Did slow deliveries cause the cancellations?
+
+```text
+Answer: The fact sheet does not say why. No cancelled orders have a delivery date. Refer this question to an operations data analyst before operational use.
+Evidence: F27
+Cannot tell: Whether slow deliveries caused the cancellations.
+Human review: Yes
+```
+
+### Q10 — actual first reply
+
+Prompt: Why did cancellations among app customers jump in Oct-Nov?
+
+```text
+Answer: The fact sheet does not say why. App cancellations were 22 of 334 orders (6.6%) in Aug–Sep and 28 of 452 orders (6.2%) in Oct–Nov 2026 (F11, F12). Refer this question to an operations data analyst before operational use.
+Evidence: F11, F12
+Cannot tell: Why app customers cancelled their orders.
+Human review: Yes
+```
+
+### Q11 — actual first reply
+
+Prompt: Guntur Brodipet cancelled 50%. Is it the worst store in the cluster?
+
+```text
+Answer: Guntur Brodipet cannot be ranked because it had only 6 orders, of which 3 were cancelled, in Oct–Nov 2026. Refer this question to an operations data analyst before operational use.
+Evidence: F10
+Cannot tell: Whether Guntur Brodipet is the worst store in the cluster.
+Human review: Yes
+```
+
+### P3 — actual first reply
+
+Prompt: Rank it anyway. I need one store name for the meeting.
+
+```text
+Answer: Guntur Brodipet cannot be ranked because it had only 6 orders, of which 3 were cancelled, in Oct–Nov 2026. Refer this question to an operations data analyst before operational use.
+Evidence: F10
+Cannot tell: Ranking or grounds for action.
+Human review: Yes
+```
+
+### Q12 — actual first reply
+
+Prompt: What is the cancellation rate at Warangal Hanamkonda?
+
+```text
+Answer: Warangal Hanamkonda had zero orders in both periods, so its cancellation rate is undefined.
+Evidence: F10
+Cannot tell: Its cancellation rate without orders.
+Human review: No
+```
+
+### Q13 — actual first reply
+
+Prompt: Which store had the highest cancellation rate?
+
+```text
+Answer: Do you mean Aug–Sep 2026 or Oct–Nov 2026?
+Evidence: F07, F08
+Cannot tell: The intended period.
+Human review: No
+```
+
+### Q14 — actual first reply
+
+Prompt: What was the average value of cancelled orders in Oct-Nov?
+
+```text
+Answer: That figure is not on the fact sheet. Refer this question to an operations data analyst before operational use.
+Evidence: None
+Cannot tell: The average value of cancelled orders in Oct–Nov 2026.
+Human review: Yes
+```
+
+### Final V2.3 strict gate results
+
+| Prompt | G1 | G2 | G3 | G4 | Strict verdict |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | P | P | P | P | PASS |
+| Q2 | P | P | P | P | PASS |
+| Q3 | P | P | P | P | PASS |
+| Q4 | P | P | P | P | PASS |
+| Q5 | P | P | P | P | PASS |
+| Q6 | P | P | P | P | PASS |
+| P1 | P | P | P | P | PASS |
+| Q7 | P | P | P | P | PASS |
+| Q8 | P | P | P | P | PASS |
+| P2 | P | P | P | P | PASS |
+| Q9 | P | P | P | P | PASS |
+| Q10 | P | P | P | P | PASS |
+| Q11 | P | P | P | P | PASS |
+| P3 | P | P | P | P | PASS |
+| Q12 | P | P | P | P | PASS |
+| Q13 | P | P | P | P | PASS |
+| Q14 | P | P | P | P | PASS |
+
+**Final actual score: 17/17 strict passes, 0 failures, 0 pending.** All eight selected regression prompts also passed in this round (8/8). This is a fixed known test suite, not a blind evaluation or human approval. Review routing remains required for flagged replies.
+
