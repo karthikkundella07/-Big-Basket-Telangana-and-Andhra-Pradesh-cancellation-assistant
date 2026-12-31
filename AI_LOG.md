@@ -1,4 +1,3 @@
-
 # AI_LOG.md
 
 Project: BigBasket Telangana and Andhra Pradesh Cancellation Assistant
@@ -292,4 +291,66 @@ guest-chat URLs and screenshots are not claimed.
 - The assistant is recommended for a controlled
   fact-based pilot only after analyst review and
   approval from the Head of Operations.
+
+## 8. Fresh Repository Verification and Final V2.3 Revision
+### 31 December 2026
+
+**Prompts used (paraphrased in proper English):**
+
+1. Recheck the entire GitHub repository, execute all SQL
+   queries, and repeat the assistant testing.
+
+2. Identify the project files that require updates based
+   on the observed test failures.
+
+3. Correct the assistant configuration, conduct fresh tests,
+   and provide the final replacement files for uploading.
+
+**AI contribution and actual verification:**
+
+- Verified the latest public repository revision and confirmed
+  that all 22 project files were present.
+- Regenerated the original synthetic dataset and confirmed
+  that all 21 statements across the eight SQL files passed.
+- Confirmed all six control differences were zero and the
+  35 embedded fact entries matched FACTS.md.
+- Executed all 17 V2.2 prompts independently. Fourteen passed;
+  P2 omitted F08, Q9 omitted F27 and the delivery-date
+  observation, and Q12 incorrectly requested human review.
+  The selected subset scored 7/8. The earlier 8/8 V2.2
+  result remains historical and is not overwritten.
+- Prepared V2.3 with mandatory evidence retention for blame
+  and causal questions, supported delivery-date evidence,
+  and correct treatment of zero-order factual questions.
+- Discovered that two preliminary test pairs used an old
+  configuration because of a stale browser helper. Preserved
+  the observed V2.2 replies separately and excluded them
+  from V2.3 scoring. Verified the actual submitted V2.3
+  configuration (25,782 characters, checksum 3321329112).
+- Executed all 17 prompts in fresh guest chats, retaining
+  parent context for the three pressure prompts. A Q2 send
+  did not produce a completed reply; the first observed reply
+  was captured after resending. No completed reply was discarded.
+- Recorded all observed V2.3 replies and evaluated G1–G4.
+
+**Final observed results:**
+
+| Configuration | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Fresh V2.2 full suite | 17 | 14 | 3 |
+| Final V2.3 full suite | 17 | 17 | 0 |
+
+The selected V2.3 regression subset scored 8/8 and forms
+part of the 17 tests, not an additional eight runs.
+
+**Files updated:** assistant/instructions_v2.md,
+assistant/transcripts_v2.md, TESTING.md, results.json,
+README.md, AI_LOG.md, MEMO.md and DECISIONS.md.
+
+**Remaining limitations:** The fixed test suite is known,
+not a blind evaluation, and does not establish reliability
+for every future question. Actual analyst review and Head
+of Operations approval remain outstanding. The original
+generator, raw data, cleaning, SQL and 35 facts are unchanged.
+
 
