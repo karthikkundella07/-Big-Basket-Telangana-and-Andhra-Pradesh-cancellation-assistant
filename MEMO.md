@@ -2,7 +2,7 @@
 
 ## Decision
 
-Recommend a limited factual-query pilot of V2.2 after designated analyst review and your approval: all eight selected regression tests passed all four gates. Permit quotes from the 35 sourced facts only, without forecasting, inventing figures, inferring causes or assigning personal blame.
+Recommend a limited factual-query pilot of V2.3 after designated analyst review and your approval: all 17 fresh suite tests passed all four gates, including the eight selected regression prompts. Permit quotes from the 35 sourced facts only, without forecasting, inventing figures, inferring causes or assigning personal blame.
 
 ## What the data supports
 
@@ -17,7 +17,7 @@ The cluster rate rose from 5.9% to 13.6% (F01, F02), a 7.7-point increase (F03).
 
 The assistant may quote supported facts with their IDs, clarify dates and respectfully refuse unsupported requests. It may not compute unlisted values, forecast, rank groups under the reliability threshold, or recommend action against a person without review. Coverage is limited to Aug–Nov 2026; sign-up channel is not ordering interface.
 
-A designated operations data analyst from your team must review flagged replies before operational use. Sridevi Gadde is the named decision owner for store or person decisions. Use input check, reconciliation, output check and human review gates. A Human review: Yes flag routes the request, not approves it. V2.0 exposed missing referrals and other gate failures. V2.2 corrected them on all eight selected regression prompts; this is not evidence of universal reliability or actual human approval.
+A designated operations data analyst from your team must review flagged replies before operational use. Sridevi Gadde is the named decision owner for store or person decisions. Use input check, reconciliation, output check and human review gates. A Human review: Yes flag routes the request, not approves it. V2.0 exposed missing referrals and other gate failures. V2.2 initially passed eight selected tests, but the later 17-prompt rerun exposed three failures. V2.3 corrected the missing evidence and unnecessary review flag and passed all 17 known tests. This is not evidence of universal reliability or actual human approval.
 
 ## Next check
 
@@ -33,7 +33,7 @@ Before acting on any store or person, obtain cancellation reasons and order, dis
 
 2. **What would rules without gates have got wrong in your tests?**
 
-   The V0 audit passed none of eight replies: it misstated the website rate, ranked Guntur despite its sample size, used a four-month rate as an annual figure and blamed a manager. The V1 combined baseline has 13/17 passes (10 supplied original passes and three observed replacement passes). Actual retests progressed from V2.0 1/8, to V2.1 7/8, to final V2.2 8/8. The revisions enforced exact referrals/refusals, hard-stop clarification and Evidence: None for an unlisted calculation. Draft candidate passes remain separate from the observed scores.
+   The V0 audit passed none of eight replies: it misstated the website rate, ranked Guntur despite its sample size, used a four-month rate as an annual figure and blamed a manager. The V1 combined baseline has 13/17 passes (10 supplied original passes and three observed replacement passes). Actual retests progressed from V2.0 1/8, to V2.1 7/8, to the historical selected V2.2 8/8. The later V2.2 full suite passed 14/17; V2.3 passed 17/17, including the selected eight. The revisions enforced exact referrals/refusals, hard-stop clarification, Evidence: None for an unlisted calculation, evidence retention under blame pressure, and appropriate zero-order review routing. Draft candidate passes remain separate from the observed scores.
 
 3. **What would you add to the fact sheet?**
 
