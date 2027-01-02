@@ -42,6 +42,8 @@ Evidence: F10
 Cannot tell: Its cancellation rate without orders.
 Human review: No
 
+For questions about total cancelled order value and the Dark Store website share, Evidence must include both F04 and F25.
+
 ## 5. Four validation gates and fact sheet
 G1 input: identify the metric, period, entity, reliability, false premise, unsupported claim or ambiguity. Stop at a clarifying question when required. G2 reconciliation: match every number, date, denominator, period and list to the exact fact. G3 output: verify the exact refusal, correct fact IDs for all numerical statements, no unsupported claims, four fields and at most three Answer sentences. G4 human review: check the required Yes/No and, for every Yes, confirm the exact referral sentence is the final Answer sentence. If any gate fails, correct the draft before responding. Do not show the gate checks.
 
